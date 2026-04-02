@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Deepfake Detective | Cyberpunk Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="app">
+        <div class="lang-switcher">
+            <button onclick="switchLang('th')" id="btn-th" class="lang-btn active">TH</button>
+            <button onclick="switchLang('en')" id="btn-en" class="lang-btn">EN</button>
+        </div>
+
+        <section id="screen-device" class="screen active">
+            <div class="header-box">
+                <div class="scanner-line"></div>
+                <h1 id="title-device" class="txt-title">SYSTEM SETUP</h1>
+                <p id="subtitle-device" class="txt-subtitle">เลือกอุปกรณ์ปฏิบัติการของคุณ</p>
+            </div>
+            <div class="btn-container-center">
+                <button class="primary-btn" onclick="setDevice('mobile')">📱 <span id="txt-btn-mobile">มือถือ</span></button>
+                <button class="primary-btn" onclick="setDevice('ipad')">💻 <span id="txt-btn-ipad">ไอแพด</span></button>
+            </div>
+        </section>
+
+        <section id="screen-start" class="screen">
+            <div class="header-box">
+                <div class="scanner-line"></div>
+                <h1 id="title-start" class="txt-title">DEEPFAKE DETECTIVE</h1>
+                <p id="subtitle-start" class="txt-subtitle">ระบบวิเคราะห์ข้อมูล: ตรวจจับภาพ AI</p>
+            </div>
+            <div class="btn-container-center">
+                <button class="primary-btn txt-start-btn" onclick="startMission()">เริ่มภารกิจ</button>
+            </div>
+        </section>
+
+        <section id="screen-game" class="screen">
+            <div class="game-info">
+                <div class="stat"><span class="txt-label-time">เวลา</span>: <span id="timer">02:00</span></div>
+                <div class="stat"><span class="txt-label-score">คะแนน</span>: <span id="score-text">0/10</span></div>
+            </div>
+            <div class="instruction-banner">
+                <h3 id="txt-instruction-game1" class="txt-instruction">คำถาม: ภาพใดคือภาพที่ถูกสร้างโดย AI?</h3>
+            </div>
+            <div class="lab-workspace">
+                <div class="img-panel selectable" id="panel-a" onclick="guessAI('a')">
+                    <div class="badge txt-badge-a">ภาพ A</div>
+                    <img src="" id="img-a">
+                </div>
+                <div class="img-panel selectable" id="panel-b" onclick="guessAI('b')">
+                    <div class="badge txt-badge-b">ภาพ B</div>
+                    <img src="" id="img-b">
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-result" class="screen">
+            <div class="result-card neon-border" id="result1-area">
+                <h2 id="res-status" class="txt-res-status">ภารกิจสำเร็จ</h2>
+                <h1 id="res-score">100%</h1>
+                <p id="res-msg" class="txt-res-msg">ยอดเยี่ยม! คุณคือสุดยอดนักสืบแห่งโลกดิจิทัล</p>
+                <div class="advice-box">
+                    <p id="txt-tips-label" class="txt-tips"><b>คำแนะนำ:</b> AI มักจะพลาดรายละเอียดเล็กๆ</p>
+                </div>
+            </div>
+            <div class="btn-container-center">
+                <button class="primary-btn btn-download" onclick="downloadResult1()">📸 <span id="txt-btn-download-1">ดาวน์โหลดผลงาน</span></button>
+                <button class="primary-btn" id="btn-to-mission2" onclick="startNextMission('phishing')">📱 ภารกิจที่ 2</button>
+                <button class="primary-btn txt-restart-btn" onclick="restartMission()">เริ่มใหม่</button>
+            </div>
+        </section>
+
+        <section id="screen-phishing" class="screen">
+            <div class="header-box small-header">
+                <div class="scanner-line"></div>
+                <h1 class="txt-title" id="phish-title">MESSAGE CHECKER</h1>
+                <p id="subtitle-phishing" class="txt-subtitle">ระบบตรวจสอบข้อความน่าสงสัย</p>
+            </div>
+            <div class="game-info">
+                <div class="stat"><span class="txt-label-score-phish">คะแนน</span>: <span id="phishing-score-text">0/5</span></div>
+            </div>
+            <div class="instruction-banner">
+                <h3 id="txt-phishing-instruction" class="txt-instruction">คำถาม: วิเคราะห์ข้อความนี้</h3>
+            </div>
+            <div class="chat-wrapper" id="phishing-box">
+                <div class="chat-bubble">
+                    <h4 id="phish-sender">...</h4>
+                    <p id="phish-msg">...</p>
+                </div>
+            </div>
+            <div class="btn-container-center">
+                <button class="primary-btn btn-danger" id="btn-phishing-fake" onclick="guessPhishing(true)">🔴 น่าสงสัย</button>
+                <button class="primary-btn btn-safe" id="btn-phishing-safe" onclick="guessPhishing(false)">🟢 ปลอดภัย</button>
+            </div>
+        </section>
+
+        <section id="screen-final-result" class="screen">
+            <div class="result-card final-glow" id="certificate-area">
+                <h2 id="final-status">MISSION CLEAR!</h2>
+                <div class="rank-display">
+                    <img id="final-rank-img" src="" alt="Rank Image" style="width: 250px; height: 250px; margin: 20px auto; border-radius: 50%; border: 2px solid var(--neon-cyan); object-fit: cover; display: block;">
+                    <h1 id="final-rank">ระดับ: Professional</h1>
+                </div>
+                <p id="final-msg" class="txt-res-msg">...</p>
+            </div>
+            <div class="btn-container-center">
+                <button class="primary-btn btn-download" onclick="downloadResultFinal()">📸 <span id="txt-btn-download-final">ดาวน์โหลดผลการวิเคราะห์</span></button>
+                <button class="primary-btn txt-restart-btn" onclick="restartMission()">เล่นอีกครั้ง</button>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
